@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Fashion Item</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0a0a2a;
+  color: white;
+}
+
+/* Sidebar */
+.sidebar {
+  height: 100vh;
+  width: 240px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: linear-gradient(180deg,#3a0ca3,#4361ee,#4cc9f0);
+  padding-top: 20px;
+  color: white;
+}
+.sidebar h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-weight: bold;
+}
+.sidebar a {
+  display: block;
+  padding: 12px 20px;
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  border-radius: 5px;
+  margin: 5px 10px;
+}
+.sidebar a:hover, .sidebar a.active {
+  background: rgba(255,255,255,0.2);
+}
+
+/* Content */
+.content {
+  margin-left: 240px;
+  padding: 20px;
+  background: #0a0a2a;
+  min-height: 100vh;
+  color: white;
+}
+.navbar {
+  background: #0a0a2a;
+  color: white;
+  margin-bottom: 20px;
+  border-radius: 8px;
+}
+
+/* Edit box */
+.edit-box {
+  background-color: white;
+  color: black;
+  border-radius: 15px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+  padding: 30px;
+  max-width: 700px;
+  margin: 60px auto;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+/* Image */
+.preview-img {
+  width: 230px;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+}
+
+/* Form */
+.form-area {
+  flex: 1;
+}
+.form-label {
+  font-weight: bold;
+  color: #0a0a2a;
+}
+input, textarea {
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  padding: 10px;
+  width: 100%;
+  color: black;
+}
+.btn-custom {
+  background: linear-gradient(90deg,#3a0ca3,#4361ee,#4cc9f0);
+  color: white;
+  border: none;
+  border-radius: 8px;
+}
+.btn-secondary {
+  border-radius: 8px;
+}
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <h2>Admin Panel 👨‍💻</h2>
+  <a href="admin-dashboard.html">🏠 Dashboard</a>
+  <a href="admin-users.html">👥 Manage Users</a>
+  <a href="admin-destinations.html">🪐 Manage Destinations</a>
+  <a href="admin-food.html">🍲 Manage Food</a>
+  <a href="admin-culture.html">🎭 Manage Culture</a>
+  <a href="admin-fashion.html" class="active">👗 Manage Fashion</a>
+  <a href="admin-festival.html">🎉 Manage Festival</a>
+  <a href="admin-about.html">ℹ️ About Us</a>
+  <a href="admin-contact.html">✉️ Manage Contact Us</a>
+  <a href="admin-login.html" class="mt-3">🚪 Logout</a>
+</div>
+
+<!-- Content -->
+<div class="content">
+  <nav class="navbar navbar-expand-lg navbar-dark px-3">
+    <span class="navbar-brand">Edit Fashion Item</span>
+  </nav>
+
+  <div class="edit-box">
+    <img id="previewImg" src="" alt="Preview" class="preview-img">
+
+    <div class="form-area">
+      <form id="editForm">
+        <div class="mb-3">
+          <label class="form-label">Name:</label>
+          <input type="text" id="itemName" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Image URL:</label>
+          <input type="text" id="itemImg" required oninput="updatePreview()">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Description:</label>
+          <textarea id="itemDesc" rows="3" required></textarea>
+        </div>
+
+        <div class="text-end">
+          <button type="submit" class="btn btn-custom px-4">💾 Save</button>
+          <button type="button" class="btn btn-secondary px-4 ms-2" onclick="goBack()">⬅️ Back</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+const defaultData = [
+  {name: "Plasma Robe", img: "https://image.tensorartassets.com/cdn-cgi/image/anim=true,w=2560,f=jpeg,q=85/posts/images/631302687467566953/689e59d4-5b93-4df5-a45a-cdaf64f9d0ec.jpg", desc:"A robe woven with glowing plasma fibers."},
+  {name: "Galactic Armor", img: "https://img.freepik.com/premium-photo/detailed-futuristic-alien-warrior-armor_777078-143699.jpg", desc:"Armor forged from meteor metals."},
+  {name: "Nebula Cape", img: "https://m.media-amazon.com/images/I/61UKJmYUU1L.jpg", desc:"A cape that shimmers like nebula dust."},
+  {name: "Cosmic Tunic", img: "https://i.etsystatic.com/7946158/r/il/4cc6c0/2180218063/il_300x300.2180218063_m3jw.jpg", desc:"High-tech suit that adapts to surroundings."},
+  {name: "Star Boots", img: "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/6de9d5b1-9792-4f61-8fca-6435b6766a32/dg6ttcb-d4c65319-93f6-470b-9278-f07c7f8b7732.png/v1/fill/w_894,h_894,q_70,strp/g3hax_alien_shoes_by_ktgorise_dg6ttcb-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTAyNCIsInBhdGgiOiJcL2ZcLzZkZTlkNWIxLTk3OTItNGY2MS04ZmNhLTY0MzViNjc2NmEzMlwvZGc2dHRjYi1kNGM2NTMxOS05M2Y2LTQ3MGItOTI3OC1mMDdjN2Y4Yjc3MzIucG5nIiwid2lkdGgiOiI8PTEwMjQifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.beEI4mT3d-oK95MQH26Cf3_zi8MeYJkgB_kvmb37GyY", desc:"Lightweight dress made of photon threads."},
+  {name: "Lunar Helmet", img: "https://media.sketchfab.com/models/a1c82c8469d04ab08df1dbe7e4febca5/thumbnails/2c9a6060eae84a999095011a3b342e93/822b702afdc545ba987dd9d9bd703c3b.jpeg", desc:"Gravity-resistant space boots."},
+  {name: "Quantum Gloves", img: "https://i.pinimg.com/originals/df/0b/e4/df0be4779e940caaeb73f31d460be6e1.jpg", desc:"Scarf infused with moonlight fabric."},
+  {name: "Meteor Necklace", img: "https://artarina.com/cdn/shop/files/IMG_2432.jpg?v=1747135229&width=990", desc:"Charges your gadgets with solar energy."},
+  {name: "Solar Bracelet", img: "https://i.pinimg.com/736x/2d/da/34/2dda343729382d85fc1e6f4caa4a5140.jpg", desc:"Emit soft light from fingertips."},
+  {name: "Cosmic Belt", img: "https://www.khwiki.com/images/6/6f/Cosmic_Belt_KHII.png", desc:"Headwear inspired by cosmic dust trails."}
+];
+
+const savedData = JSON.parse(localStorage.getItem("fashion" + id)) || defaultData[id - 1];
+
+document.getElementById("itemName").value = savedData.name;
+document.getElementById("itemImg").value = savedData.img;
+document.getElementById("itemDesc").value = savedData.desc;
+document.getElementById("previewImg").src = savedData.img;
+
+function updatePreview() {
+  const imgUrl = document.getElementById("itemImg").value;
+  document.getElementById("previewImg").src = imgUrl;
+}
+
+document.getElementById("editForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const updated = {
+    name: document.getElementById("itemName").value,
+    img: document.getElementById("itemImg").value,
+    desc: document.getElementById("itemDesc").value
+  };
+  localStorage.setItem("fashion" + id, JSON.stringify(updated));
+  alert("✅ Fashion item updated successfully!");
+  window.location.href = "admin-fashion.html";
+});
+
+function goBack() {
+  window.location.href = "admin-fashion.html";
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

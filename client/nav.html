@@ -1,0 +1,41 @@
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-white" href="index.html">Alien Tours 🌌</a>
+    <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto" id="navLinks">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="destinations.html">Destinations</a></li>
+        <li class="nav-item"><a class="nav-link" href="food.html">Food</a></li>
+        <li class="nav-item"><a class="nav-link" href="culture.html">Culture</a></li>
+        <li class="nav-item"><a class="nav-link" href="fashion.html">Fashion</a></li>
+        <li class="nav-item"><a class="nav-link" href="festival.html">Festival</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="login.html" id="loginNav">Login/Signup</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<script>
+  // Protect pages
+  if(localStorage.getItem("userLoggedIn") !== "true" && window.location.pathname !== "/login.html"){
+    window.location.href = "login.html";
+  }
+
+  // Show username when logged in
+  let loginNav = document.getElementById("loginNav");
+  let currentUser = localStorage.getItem("currentUser");
+  if(localStorage.getItem("userLoggedIn") === "true" && currentUser){
+    loginNav.textContent = "👤 " + currentUser + " (Logout)";
+    loginNav.addEventListener("click", function(e){
+      e.preventDefault();
+      localStorage.removeItem("userLoggedIn");
+      localStorage.removeItem("currentUser");
+      window.location.href = "login.html";
+    });
+  }
+</script>

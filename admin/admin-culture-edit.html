@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Culture Item</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body { margin:0; font-family: Arial, sans-serif; background:#0a0a2a; }
+.sidebar { height:100vh; width:240px; position:fixed; top:0; left:0;
+  background:linear-gradient(180deg,#3a0ca3,#4361ee,#4cc9f0);
+  padding-top:20px; color:white; }
+.sidebar h2 { text-align:center; margin-bottom:30px; font-weight:bold; }
+.sidebar a { display:block; padding:12px 20px; color:white; text-decoration:none;
+  font-size:16px; border-radius:5px; margin:5px 10px;}
+.sidebar a:hover, .sidebar a.active { background: rgba(255,255,255,0.2);}
+.content { margin-left:240px; padding:20px; color:white; }
+.card { background:white; color:black; border-radius:12px; padding:20px;
+  box-shadow:0 4px 8px rgba(0,0,0,0.2);}
+.btn-custom { background: linear-gradient(90deg,#3a0ca3,#4361ee,#4cc9f0); color:white; border:none; border-radius:8px; }
+.form-control { background:white; border:1px solid #ccc; color:black; }
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>Admin Panel 👨‍💻</h2>
+  <a href="admin-dashboard.html">🏠 Dashboard</a>
+  <a href="admin-users.html">👥 Manage Users</a>
+  <a href="admin-destinations.html">🪐 Manage Destinations</a>
+  <a href="admin-food.html">🍲 Manage Food</a>
+  <a href="admin-culture.html" class="active">🎭 Manage Culture</a>
+  <a href="admin-fashion.html">👗 Manage Fashion</a>
+  <a href="admin-festival.html">🎉 Manage Festival</a>
+  <a href="admin-about.html">ℹ️ About Us</a>
+  <a href="admin-contact.html">✉️ Manage Contact Us</a>
+  <a href="admin-login.html" class="mt-3">🚪 Logout</a>
+</div>
+
+<div class="content">
+  <h2 class="mb-4">🎭 Edit Culture Item</h2>
+  <div id="editContainer"></div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const itemId = parseInt(params.get("id"));
+
+let items = JSON.parse(localStorage.getItem('cultureItems')) || [];
+if(items.length === 0){
+  // Default list if empty
+  items = [
+    { id:1, name:"Celestial Dance", image:"https://tse2.mm.bing.net/th/id/OIP.DHSklzYFEJuzm45E0Qz3bgHaHa?rs=1&pid=ImgDetMain&o=7&rm=3", description:"A rhythmic dance performed under the twin moons." },
+    { id:2, name:"Celestial Festival", image:"https://images.unsplash.com/photo-1500336624523-d727130c3328?auto=format&fit=crop&w=800&q=80", description:"Annual festival celebrating cosmic harmony." },
+    { id:3, name:"Galactic Theater", image:"https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=800&q=80", description:"Extraterrestrial performance art from distant worlds." },
+    { id:4, name:"Alien Opera", image:"https://images.unsplash.com/photo-1505843513577-22bb7d21e455?auto=format&fit=crop&w=800&q=80", description:"Opera performances featuring interplanetary music styles." },
+    { id:5, name:"Interstellar Art", image:"https://images.unsplash.com/photo-1489365091240-6a18fc761ec2?auto=format&fit=crop&w=800&q=80", description:"Art exhibitions inspired by galaxies and stars." },
+    { id:6, name:"Planetary Parade", image:"https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=800&q=80", description:"Procession showing cultures from various planets." },
+    { id:7, name:"Cosmic Ceremony", image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80", description:"Ceremony connecting planets through symbolic rituals." },
+    { id:8, name:"Lunar Celebration", image:"https://images.unsplash.com/photo-1516762689617-e1cffcef479d?auto=format&fit=crop&w=800&q=80", description:"Moon festival celebrated with glowing art and light." },
+    { id:9, name:"Star Ritual", image:"https://images.unsplash.com/photo-1511765224389-37f0e77cf0eb?auto=format&fit=crop&w=800&q=80", description:"Rituals performed under constellations for prosperity." },
+    { id:10, name:"Alien Traditions", image:"https://images.unsplash.com/photo-1521120413309-40b9e3e64b09?auto=format&fit=crop&w=800&q=80", description:"Ancient cultural practices preserved for generations." }
+  ];
+}
+
+const item = items.find(i => i.id === itemId);
+
+const container = document.getElementById("editContainer");
+container.innerHTML = `
+  <div class="card">
+    <h4>Edit: ${item.name}</h4>
+    <div class="mb-3">
+      <label class="form-label">Name:</label>
+      <input type="text" class="form-control" id="name" value="${item.name}">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Image URL:</label>
+      <input type="text" class="form-control" id="image" value="${item.image}">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Description:</label>
+      <textarea class="form-control" id="desc" rows="3">${item.description}</textarea>
+    </div>
+    <button class="btn btn-custom" onclick="saveItem()">💾 Save</button>
+    <button class="btn btn-secondary" onclick="window.location.href='admin-culture.html'">⬅ Back</button>
+  </div>
+`;
+
+function saveItem(){
+  item.name = document.getElementById('name').value;
+  item.image = document.getElementById('image').value;
+  item.description = document.getElementById('desc').value;
+
+  const index = items.findIndex(i => i.id === itemId);
+  items[index] = item;
+  localStorage.setItem('cultureItems', JSON.stringify(items));
+  alert('✅ Changes saved!');
+  window.location.href = 'admin-culture.html';
+}
+</script>
+</body>
+</html>

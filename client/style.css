@@ -1,0 +1,77 @@
+/* General Body */
+body { 
+    background:#0a0a2a; 
+    color:white; 
+    margin:0; 
+    font-family: 'Arial', sans-serif; 
+}
+
+/* Navbar */
+.navbar { 
+    background: linear-gradient(90deg, #3a0ca3, #4361ee, #4cc9f0); 
+}
+.navbar a { 
+    color:white !important; 
+    cursor:pointer; 
+    position: relative; 
+}
+.navbar a.active::after { 
+    content: ''; 
+    display: block; 
+    width: 100%; 
+    height: 3px; 
+    background: white; 
+    position: absolute; 
+    bottom: -5px; 
+    left: 0; 
+    border-radius: 2px; 
+}
+.navbar a:hover { color: #ffd700 !important; }
+
+/* Card styling */
+.card { 
+    background:#1b1b3a; 
+    color:white; 
+    border:none; 
+    border-radius:12px; 
+    cursor:pointer;
+    transition: transform 0.2s;
+}
+.card:hover { transform: scale(1.05); }
+
+/* Make all card images same size */
+.card img {
+    height: 200px;       /* fixed height */
+    object-fit: cover;   /* crop without distortion */
+    border-radius: 12px;
+    width: 100%;
+}
+
+/* Custom button */
+.btn-custom { 
+    background: linear-gradient(90deg,#3a0ca3,#4361ee,#4cc9f0); 
+    color:white; 
+    border:none; 
+}
+
+
+/* ===== FOOTER STYLE ===== */
+.site-footer {
+  background: linear-gradient(90deg, #1a093a, #3a0ca3, #4361ee);
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+  margin-top: 50px;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer:hover {
+  background: linear-gradient(90deg, #4cc9f0, #4361ee, #3a0ca3);
+  transition: 0.5s ease;
+}

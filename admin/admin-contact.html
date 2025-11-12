@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Manage Contact Us</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body {
+  margin:0; 
+  font-family: Arial, sans-serif; 
+  background:#0a0a2a;
+  color:white;
+}
+.sidebar {
+  height:100vh; 
+  width:240px; 
+  position:fixed; 
+  top:0; 
+  left:0; 
+  background:linear-gradient(180deg,#3a0ca3,#4361ee,#4cc9f0); 
+  padding-top:20px; 
+  color:white;
+}
+.sidebar h2 { text-align:center; margin-bottom:30px; font-weight:bold; }
+.sidebar a { display:block; padding:12px 20px; color:white; text-decoration:none; font-size:16px; border-radius:5px; margin:5px 10px;}
+.sidebar a:hover, .sidebar a.active { background: rgba(255,255,255,0.2);}
+.content { margin-left:240px; padding:20px; background:#0a0a2a; border-radius:12px; min-height:100vh; color:white; }
+.navbar { background:#0a0a2a; color:white; margin-bottom:20px; border-radius:8px; }
+.table thead { background:#4361ee; color:white; }
+.table tbody tr { background:#1b1b3a; vertical-align: middle; }
+.btn-sm { font-size:14px; padding:4px 10px; }
+.reply-box {
+  margin-top:10px;
+  display:none;
+}
+.reply-box textarea {
+  width:100%;
+  border-radius:8px;
+  border:none;
+  padding:8px;
+  resize:none;
+}
+.reply-box button {
+  margin-top:8px;
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>Admin Panel 👨‍💻</h2>
+  <a href="admin-dashboard.html">🏠 Dashboard</a>
+  <a href="admin-users.html">👥 Manage Users</a>
+  <a href="admin-destinations.html">🪐 Manage Destinations</a>
+  <a href="admin-food.html">🍲 Manage Food</a>
+  <a href="admin-culture.html">🎭 Manage Culture</a>
+  <a href="admin-fashion.html">👗 Manage Fashion</a>
+  <a href="admin-festival.html">🎉 Manage Festival</a>
+  <a href="admin-about.html">ℹ️ About Us</a>
+  <a href="admin-contact.html" class="active">✉️ Manage Contact Us</a>
+  <a href="admin-login.html" class="mt-3">🚪 Logout</a>
+</div>
+
+<div class="content">
+  <nav class="navbar navbar-expand-lg navbar-dark px-3">
+    <span class="navbar-brand">Manage Contact Us</span>
+  </nav>
+
+  <div class="mt-4">
+    <h3>Contact Queries</h3>
+    <table class="table table-bordered table-striped mt-3" id="contactTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Message</th>
+          <th>Reply</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Queries will be populated dynamically -->
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Load contact queries from localStorage
+let queries = JSON.parse(localStorage.getItem("contactQueries")) || [];
+const tableBody = document.getElementById("contactTable").getElementsByTagName("tbody")[0];
+
+function renderTable() {
+  tableBody.innerHTML = ""; 
+  queries.forEach((q, index) => {
+    const row = tableBody.insertRow();
+    row.innerHTML = `
+      <td>${index + 1}</td>
+      <td>${q.name}</td>
+      <td>${q.email}</td>
+      <td>${q.message}</td>
+      <td>${q.reply ? q.reply : "<em>No reply yet</em>"}</td>
+      <td>
+        <button class="btn btn-info btn-sm" onclick="toggleReplyBox(${index})">💬 Reply</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteQuery(${index})">🗑 Delete</button>
+        <div class="reply-box mt-2" id="replyBox${index}">
+          <textarea id="replyText${index}" rows="2" placeholder="Type your reply here...">${q.reply || ""}</textarea>
+          <button class="btn btn-success btn-sm" onclick="saveReply(${index})">Send Reply</button>
+        </div>
+      </td>
+    `;
+  });
+}
+
+// Show/Hide reply box
+function toggleReplyBox(idx) {
+  const box = document.getElementById(`replyBox${idx}`);
+  box.style.display = box.style.display === "none" || box.style.display === "" ? "block" : "none";
+}
+
+// Save reply
+function saveReply(idx) {
+  const reply = document.getElementById(`replyText${idx}`).value.trim();
+  if (!reply) {
+    alert("⚠️ Reply cannot be empty!");
+    return;
+  }
+  queries[idx].reply = reply;
+  localStorage.setItem("contactQueries", JSON.stringify(queries));
+  alert("✅ Reply saved successfully!");
+  renderTable();
+}
+
+// Delete query
+function deleteQuery(idx) {
+  if (confirm("Are you sure you want to delete this query?")) {
+    queries.splice(idx, 1);
+    localStorage.setItem("contactQueries", JSON.stringify(queries));
+    renderTable();
+  }
+}
+
+// Load data on page start
+renderTable();
+</script>
+
+</body>
+</html>
